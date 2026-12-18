@@ -1,0 +1,14 @@
+{
+  "name": "dotfiles",
+  "owner": {
+    "name": "Matheus"
+  },
+  "description": "Packs pessoais do Claude Code, ativados por projeto.",
+  "plugins": [
+    {
+      "name": "gamedev",
+      "source": "./packs/gamedev",
+      "description": "Skills e agentes especialistas para jogos: engenharia, netcode, Unity, desempenho, design e narrativa."
+    }
+  ]
+}

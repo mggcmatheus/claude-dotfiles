@@ -1,0 +1,12 @@
+{
+  "csharp": {
+    "command": "sh",
+    "args": [
+      "-c",
+      "exec \"$(command -v roslyn-language-server || echo \"$HOME/.dotnet/tools/roslyn-language-server\")\" --stdio --autoLoadProjects --telemetryLevel off"
+    ],
+    "extensionToLanguage": {
+      ".cs": "csharp"
+    }
+  }
+}

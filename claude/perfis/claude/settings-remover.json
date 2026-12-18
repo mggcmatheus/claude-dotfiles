@@ -1,0 +1,4 @@
+[
+  "enabledPlugins.csharp-lsp@claude-plugins-official",
+  "enabledPlugins.unity@claude-plugins-official"
+]

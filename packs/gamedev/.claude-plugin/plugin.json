@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "gamedev",
+  "version": "0.6.0",
+  "description": "Desenvolvimento de jogos: skills de engenharia, mundo, assets, narrativa e operações, com agentes especialistas de engenharia e design.",
+  "author": {
+    "name": "Matheus"
+  }
+}

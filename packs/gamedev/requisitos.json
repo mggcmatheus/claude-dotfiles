@@ -1,0 +1,29 @@
+{
+  "requisitos": [
+    {
+      "id": "dotnet",
+      "nome": ".NET SDK",
+      "comando": "dotnet",
+      "instalar": null,
+      "pacotes": { "pacman": "dotnet-sdk", "apt": "dotnet-sdk-10.0", "dnf": "dotnet-sdk-10.0" },
+      "ajuda": "Instale o .NET SDK pelo gerenciador de pacotes da distribuição."
+    },
+    {
+      "id": "roslyn",
+      "nome": "Roslyn LSP",
+      "comando": "roslyn-language-server",
+      "instalar": ["dotnet", "tool", "install", "-g", "roslyn-language-server", "--prerelease"],
+      "atualizar": ["dotnet", "tool", "update", "-g", "roslyn-language-server", "--prerelease"],
+      "versao_nuget": "roslyn-language-server",
+      "ajuda": "LSP de C# usado pelo .lsp.json do pack."
+    },
+    {
+      "id": "jq",
+      "nome": "jq",
+      "comando": "jq",
+      "instalar": null,
+      "pacotes": { "pacman": "jq", "apt": "jq", "dnf": "jq" },
+      "ajuda": "Lido pela guarda de permissões dos agentes (hooks/guarda-agentes.sh); sem ele, os agentes do pack ficam bloqueados."
+    }
+  ]
+}

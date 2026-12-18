@@ -1,0 +1,20 @@
+{
+  "display": {
+    "showTools": true,
+    "showAgents": true,
+    "showTodos": true,
+    "showDuration": true,
+    "showConfigCounts": true,
+    "showSkills": true,
+    "showMcp": true,
+    "showCost": true,
+    "showSessionName": true,
+    "showEffortLevel": true,
+    "usageCompact": true,
+    "contextValue": "both",
+    "sevenDayThreshold": 0,
+    "showPromptCache": true,
+    "showCacheHitRate": true,
+    "showCompactions": true
+  }
+}

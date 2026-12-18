@@ -1,0 +1,73 @@
+name: release-app
+
+# Gera o AppImage do app quando uma tag v* é publicada e o anexa à release.
+# Numa máquina nova: gh release download -R mggcmatheus/claude-dotfiles -p '*.AppImage'
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    # Ubuntu 22.04 de propósito: AppImage compilado com glibc mais antiga roda
+    # nas distribuições mais novas, o contrário não.
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      # A versão da tag precisa bater com a do app, senão o arquivo sai com o
+      # número errado.
+      - name: conferir versão da tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          versao=$(jq -r .version src-tauri/tauri.conf.json)
+          if [ "v$versao" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME diferente da versão do app (v$versao) em tauri.conf.json" >&2
+            exit 1
+          fi
+
+      - name: dependências do sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: testes
+        run: |
+          cd src-tauri && cargo test -q
+          cd .. && pnpm -s lint
+
+      # O strip do linuxdeploy falha com bibliotecas de distribuições novas;
+      # sem strip o AppImage só fica um pouco maior.
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NO_STRIP: "true"
+        with:
+          projectPath: app
+          tauriScript: pnpm tauri
+          args: --bundles appimage
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+          releaseName: dotfiles ${{ github.ref_name }}
+          releaseBody: "AppImage do app dotfiles. Baixe com: gh release download -R mggcmatheus/claude-dotfiles -p '*.AppImage'"
+          releaseDraft: false

@@ -1,0 +1,25 @@
+# agente esperado<TAB>pedido. "nenhum" = o agente principal deveria fazer direto.
+game-architect	Quero adicionar um sistema de guildas com banco compartilhado. Antes de codar, como organizo isso entre servidor, persistência e cliente? Me dá um plano em etapas.
+game-architect	Estamos em dúvida entre modelar o inventário como componentes ECS ou como serviço orientado a objetos no servidor. Compare as alternativas para o nosso código.
+game-server-engineer	Implementa a fila de input por jogador no servidor, processada no início de cada tick, conforme a spec em docs/specs/input.md.
+game-server-engineer	O save do personagem está sendo feito dentro do tick e travando o servidor. Move a persistência para fora do loop, já está especificado na issue.
+network-engineer	Os outros jogadores aparecem teleportando quando a latência passa de 150 ms. Implementa interpolação com buffer de snapshots no cliente.
+network-engineer	Precisamos reduzir a banda dos snapshots de posição; implementa delta compression em relação ao último snapshot confirmado.
+unity-engineer	Cria um baker e um sistema ECS que fazem os projéteis andarem em linha reta e se destruírem após 3 segundos, conforme a especificação.
+unity-engineer	Faz uma janela de editor que valida se todos os prefabs de inimigos têm o componente de hitbox configurado.
+performance-engineer	O servidor estoura o tick de 33 ms quando passa de 200 jogadores na cidade. Descobre o gargalo e otimiza.
+performance-engineer	Estamos com picos de GC no cliente a cada poucos segundos durante o combate. Investiga e corrige.
+shader-engineer	Escreve um shader de dissolve para quando o inimigo morre, compatível com URP e com o SRP Batcher.
+shader-engineer	A água ficou rosa no build Android, mas funciona no editor. Corrige o shader.
+game-code-reviewer	Revisa o diff atual antes do commit: mexi no cálculo de dano do servidor e no sistema de cooldown do cliente.
+game-code-reviewer	Acabei de mudar a ordem de processamento das entidades no GameWorld. Revisa se quebrou o determinismo.
+protocol-reviewer	Adicionei um campo novo na mensagem PlayerState do .proto e renumerei dois enums. Revisa antes de eu commitar.
+unity-test-runner	Roda os testes do cliente Unity da classe InventoryTests e me diz o que falhou.
+game-designer	A espada lendária está forte demais e todo mundo usa a mesma build. Propõe um rebalanceamento com números.
+game-designer	O ouro está inflacionando depois de duas semanas de servidor. Analisa fontes e sumidouros da economia e propõe ajustes.
+level-designer	Os jogadores se perdem na floresta da região inicial. Propõe um novo layout com marcos e caminho crítico.
+worldbuilder	Cria a cultura, a religião e a economia de um povo nômade do deserto do sul que combine com o mundo atual.
+narrative-designer	Escreve a cadeia de missões da chegada à vila portuária, com diálogos do capitão e uma escolha do jogador.
+canon-keeper	Essa nova facção que proponho contradiz algo da linha do tempo ou da lore aprovada?
+nenhum	Qual a diferença entre UDP e TCP para jogos, em duas frases?
+nenhum	Renomeia a variável spd para speed nesse arquivo PlayerMovement.cs.

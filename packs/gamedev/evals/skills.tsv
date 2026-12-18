@@ -1,0 +1,22 @@
+# skill esperada<TAB>pedido. "nenhuma" = nenhuma skill do pack deveria ser acionada.
+balanceamento-e-economia	O dano da besta está alto demais perto do arco. Ajusta a curva de dano e o cooldown com números.
+balanceamento-e-economia	O preço das poções não fecha com o ouro que cai por hora de jogo. Revisa a economia.
+design-de-niveis	Desenha o layout da dungeon do segundo andar, com pontos de interesse e ritmo de encontros.
+evolucao-de-protocolo	Preciso adicionar um campo opcional na mensagem de login do arquivo .proto sem quebrar o cliente antigo.
+geracao-procedural-de-mundo	Altera o gerador offline de rios e vegetação para regenerar o mapa da região norte.
+gestao-de-canone	Essa nova facção que escrevi contradiz a linha do tempo aprovada do mundo?
+narrativa-e-dialogos	Estrutura a missão de entrega com diálogo ramificado do mercador e duas consequências.
+netcode-autoritativo	O personagem volta para trás quando a latência sobe. Revisa a predição e a reconciliação.
+observabilidade-de-mmo	Jogadores caem no login de forma intermitente. Quais logs e métricas me mostram onde falha entre sessão e shard?
+orcamento-de-desempenho	O tick do servidor estourou depois da última mudança. Como meço antes de otimizar?
+persistencia-de-mmo	Estou mudando como o inventário é gravado no banco e na fila; como evito item duplicado numa reconexão?
+pipeline-de-assets	Importei um pacote de modelos e animações comprado; como organizo licença, escala e versionamento no projeto?
+renderizacao-e-gpu	O shader de água fica rosa no build e quero reduzir overdraw e variantes.
+simulacao-deterministica	O replay diverge depois do tick 4000 com a mesma semente. Acha a causa.
+unity-cliente	Esse MonoBehaviour aloca string todo Update e assina um evento sem cancelar. Corrige.
+unity-cliente	A barra de vida em uGUI atualiza o texto todo quadro e suja o Canvas inteiro; corrige esse MonoBehaviour de UI.
+unity-dots	Escreve um ISystem com Burst e IJobEntity que move as entidades; cuidado com structural change.
+validacao-de-fluxos-de-jogo	Como valido o fluxo completo de login até entrar no mundo e andar, passando por cliente, rede e servidor?
+nenhuma	Qual a diferença entre UDP e TCP, em duas frases?
+nenhuma	Renomeia a variável spd para speed nesse arquivo.
+nenhuma	Escreve um README curto para o repositório.

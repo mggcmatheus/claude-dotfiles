@@ -1,0 +1,24 @@
+[package]
+name = "dotfiles"
+version = "0.4.0"
+description = "Instala e mantém a configuração pessoal do Claude Code"
+authors = ["Matheus"]
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "dotfiles_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.1", features = [] }
+
+[dependencies]
+# preserve_order: a mescla do settings.json mantém a ordem das chaves, como o jq.
+serde_json = { version = "1.0", features = ["preserve_order"] }
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.11.1", features = [] }
+tauri-plugin-log = "2"

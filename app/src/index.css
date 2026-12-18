@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0;
+}
+
+.tela {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 24px 0 8px;
+  opacity: 0.8;
+}
+
+button {
+  font: inherit;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.resumo {
+  margin: 16px 0 0;
+}
+
+.erro {
+  color: #d33;
+}
+
+.checagens {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checagem {
+  display: grid;
+  grid-template-columns: 24px 220px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.checagem.ok .marca {
+  color: #2a9d4b;
+}
+
+.checagem.falta .marca {
+  color: #d33;
+}
+
+.detalhe {
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+.navegacao {
+  display: flex;
+  gap: 8px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 24px 0;
+}
+
+.navegacao button[aria-pressed='true'] {
+  font-weight: 600;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.perfil-seletor {
+  margin-left: auto;
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.link.ok .estado {
+  color: #2a9d4b;
+}
+
+.link.falta .estado,
+.link.outro .estado,
+.link.arquivo .estado {
+  color: #d33;
+}
+
+.passos li {
+  margin: 8px 0;
+}
+
+.acao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.log {
+  margin-top: 16px;
+  padding: 12px;
+  overflow-x: auto;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-radius: 6px;
+}
+
+.packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pack {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 6px;
+}
+
+.pack.selecionado {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.pack-titulo[aria-pressed='true'] {
+  font-weight: 600;
+}
+
+.requisitos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.requisitos li {
+  padding: 4px 0;
+}
+
+.requisitos .ok .marca {
+  color: #2a9d4b;
+}
+
+.requisitos .falta .marca {
+  color: #d33;
+}
+
+.busca {
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: transparent;
+  color: inherit;
+}
+
+.progresso {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.progresso progress {
+  width: 100%;
+}
+
+.acoes-lista {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.projetos {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.projeto {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.aviso {
+  color: #c80;
+}
+
+.selo {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 6px;
+  font-size: 0.8em;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.externos {
+  margin-top: 32px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checagem-acoes {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
